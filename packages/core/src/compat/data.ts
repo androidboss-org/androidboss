@@ -3,7 +3,7 @@
  * tables and the date together; each table names its source.
  */
 
-export const CHECKED_ON = '2026-11-08';
+export const CHECKED_ON = '2026-12-06';
 
 export const SOURCES = {
   agpGradle: 'https://developer.android.com/build/releases/about-agp#updating-gradle',
@@ -32,6 +32,7 @@ export interface KgpRow {
 
 /** Kotlin Gradle plugin → tested Gradle and AGP ranges. */
 export const KGP: KgpRow[] = [
+  { from: '2.5.0', to: '2.5.0', gradle: ['8.14', '9.8.1'], agp: ['8.8.2', '9.4.1'] },
   { from: '2.4.20', to: '2.4.21', gradle: ['7.6.3', '9.7.0'], agp: ['8.5.2', '9.3.1'] },
   { from: '2.4.0', to: '2.4.10', gradle: ['7.6.3', '9.5.0'], agp: ['8.5.2', '9.1.0'] },
   { from: '2.3.20', to: '2.3.21', gradle: ['7.6.3', '9.3.0'], agp: ['8.2.2', '9.0.0'] },
@@ -61,7 +62,7 @@ export const COMPOSE_COMPILER: [string, string][] = [
 
 /** Compose Multiplatform → Jetpack Compose it is based on. */
 export const CMP_COMPOSE: [string, string][] = [
-  ['1.12.2', '1.12.1'], ['1.11.1', '1.11.2'], ['1.10.3', '1.10.5'], ['1.9.3', '1.9.4'], ['1.8.2', '1.8.2'],
+  ['1.13.0', '1.13.0'], ['1.12.2', '1.12.1'], ['1.11.1', '1.11.2'], ['1.10.3', '1.10.5'], ['1.9.3', '1.9.4'], ['1.8.2', '1.8.2'],
   ['1.7.3', '1.7.6'], ['1.7.1', '1.7.5'], ['1.7.0', '1.7.1'], ['1.6.11', '1.6.7'], ['1.6.10', '1.6.7'],
   ['1.6.2', '1.6.4'], ['1.6.1', '1.6.3'], ['1.6.0', '1.6.1'], ['1.5.12', '1.5.4'], ['1.5.11', '1.5.4'],
   ['1.5.10', '1.5.4'], ['1.5.1', '1.5.0'], ['1.5.0', '1.5.0'],

@@ -1,9 +1,9 @@
 /**
  * Google's official Android skills, as listed by `android skills list`
- * (Android CLI 1.1.16717390). Summaries are ours; install with
+ * (Android CLI 1.1.17123800). Summaries are ours; install with
  * `android skills add <id>`.
  */
-export const OFFICIAL_SKILLS_CHECKED_ON = '2026-11-03';
+export const OFFICIAL_SKILLS_CHECKED_ON = '2026-12-06';
 
 export interface OfficialSkill {
   id: string;
@@ -17,6 +17,7 @@ export const officialSkills: readonly OfficialSkill[] = [
   { id: 'testing-setup', topic: 'Build & tooling', summary: 'Plan and set up unit, UI, screenshot and end-to-end testing.' },
   { id: 'r8-analyzer', topic: 'Build & tooling', summary: 'Find redundant or overly broad R8 keep rules to shrink the app.' },
   { id: 'play-billing-library-version-upgrade', topic: 'Build & tooling', summary: 'Upgrade the Play Billing Library to a newer major version.' },
+  { id: 'ios-to-android', topic: 'Build & tooling', summary: 'Port an iOS app, or one feature of it, from Swift to Kotlin and Jetpack Compose.' },
   { id: 'migrate-xml-views-to-jetpack-compose', topic: 'UI', summary: 'Move screens from XML Views to Jetpack Compose.' },
   { id: 'adaptive', topic: 'UI', summary: 'Adapt UI to phones, tablets, foldables, desktop, TV, Auto and XR.' },
   { id: 'edge-to-edge', topic: 'UI', summary: 'Draw edge to edge and handle system bar and cutout insets.' },
@@ -35,6 +36,11 @@ export const officialSkills: readonly OfficialSkill[] = [
   { id: 'play-policy-insights', topic: 'Security & privacy', summary: 'Check code and Play Console declarations against Google Play policies.' },
   { id: 'restore-credentials', topic: 'Security & privacy', summary: 'Sign users in silently after restoring to a new device.' },
   { id: 'verified-email', topic: 'Security & privacy', summary: 'Verify a user’s email without OTPs through Credential Manager.' },
+  { id: 'phone-number-verification', topic: 'Security & privacy', summary: 'Verify a phone number without SMS, using a carrier token through Credential Manager.' },
+  { id: 'credential-holder', topic: 'Security & privacy', summary: 'Build a digital credential wallet that registers and presents SD-JWT and mdoc credentials.' },
+  { id: 'credential-issuer', topic: 'Security & privacy', summary: 'Issue digital credentials to wallets over OpenID4VCI with Keystore attestation.' },
+  { id: 'credential-verifier', topic: 'Security & privacy', summary: 'Request and verify digital credentials, such as mobile driver’s licences, over OpenID4VP.' },
+  { id: 'android-jni-security', topic: 'Security & privacy', summary: 'Audit and fix security bugs at the JNI boundary and in native C/C++ libraries.' },
   { id: 'android-for-cars-parked-apps', topic: 'Platforms & devices', summary: 'Run video, game and browser apps as parked apps on Android Auto and Automotive.' },
   { id: 'display-glasses-with-jetpack-compose-glimmer', topic: 'Platforms & devices', summary: 'Build apps for Android XR display glasses with Jetpack Compose Glimmer.' },
   { id: 'projected-hardware', topic: 'Platforms & devices', summary: 'Use the camera, microphone and other hardware of Android XR glasses from an app.' },

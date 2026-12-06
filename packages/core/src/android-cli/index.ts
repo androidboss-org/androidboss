@@ -6,8 +6,8 @@
  * for Android CLI CHECKED_VERSION. Update both when re-verifying.
  */
 
-export const CHECKED_VERSION = '1.1.16717390';
-export const CHECKED_ON = '2026-11-02';
+export const CHECKED_VERSION = '1.1.17123800';
+export const CHECKED_ON = '2026-12-06';
 const DOCS = 'https://developer.android.com/tools/agents/android-cli/commands';
 
 export type FieldType = 'text' | 'select' | 'checkbox' | 'lines';

@@ -10,7 +10,7 @@ export const adb: Cheatsheet = {
   tagline: 'Every adb command you reach for: devices, Wi-Fi debugging, installs, logcat, permissions, input and screenshots.',
   intro:
     'Commands for the Android Debug Bridge, grouped by task. Fill in your package name and device once and every command updates. Device-side commands (pm, am, cmd, settings, input) were checked on an Android 17 emulator.',
-  tool: { name: 'adb (Platform-Tools)', version: '37.0.1', checkedOn: '2026-11-07', docs: ADB },
+  tool: { name: 'adb (Platform-Tools)', version: '37.0.3', checkedOn: '2026-12-06', docs: ADB },
   variables: [
     { key: 'package', label: 'Package', example: 'com.example.app' },
     { key: 'activity', label: 'Activity', example: '.MainActivity' },
