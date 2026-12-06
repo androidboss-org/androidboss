@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The version watch starts CI here for its data pull request: pull_request runs
+  # from github-actions[bot] wait for approval, dispatched runs don't.
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
