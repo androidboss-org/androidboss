@@ -12,17 +12,15 @@ import { EXPECT_ACTUAL_CHECKED_WITH } from '../../core/src/expect-actual/index.t
 import { cheatsheets } from '../../core/src/cheatsheets/index.ts';
 import { VERSION_NAMES } from '../src/target-sdk.ts';
 import { compareVersions, newestStable } from '../src/versions.ts';
+import { fetchRetry } from './fetch-retry.mts';
 
 const GOOGLE = 'https://dl.google.com/android/maven2';
 const CENTRAL = 'https://repo1.maven.org/maven2';
 
 async function text(url: string, init?: RequestInit): Promise<Response> {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { ...init, headers: { 'user-agent': 'androidboss-version-watch' } });
-    if (res.ok) return res;
-    if (attempt >= 3 || res.status === 404) throw new Error(`${url}: ${res.status}`);
-    await new Promise((r) => setTimeout(r, 1000 * attempt));
-  }
+  const res = await fetchRetry(url, init, 'androidboss-version-watch');
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res;
 }
 
 const mavenNewest = async (repo: string, coordinates: string) => {

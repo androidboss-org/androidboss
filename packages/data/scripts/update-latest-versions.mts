@@ -12,6 +12,7 @@
  *   node --experimental-strip-types scripts/update-latest-versions.mts
  */
 import { writeFileSync } from 'node:fs';
+import { fetchRetry } from './fetch-retry.mts';
 import { CENTRAL_LIBRARIES, GOOGLE_GROUPS, newestStable, PLUGINS, type LatestVersions } from '../src/latest-versions.ts';
 import { LIBRARY_SOURCES } from '../src/kmp-libraries.ts';
 
@@ -20,12 +21,9 @@ const CENTRAL = 'https://repo1.maven.org/maven2';
 const PORTAL = 'https://plugins.gradle.org/m2';
 
 async function text(url: string): Promise<string> {
-  for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, { headers: { 'user-agent': 'androidboss-latest-versions' } });
-    if (res.ok) return res.text();
-    if (attempt >= 3 || res.status === 404) throw new Error(`${url}: ${res.status}`);
-    await new Promise((r) => setTimeout(r, 1000 * attempt));
-  }
+  const res = await fetchRetry(url, {}, 'androidboss-latest-versions');
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  return res.text();
 }
 
 const versionsIn = (xml: string) => [...xml.matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]!);

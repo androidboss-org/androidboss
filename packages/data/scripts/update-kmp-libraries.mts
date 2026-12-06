@@ -10,6 +10,7 @@
  */
 import { writeFileSync } from 'node:fs';
 import { LIBRARY_SOURCES, TARGET_GROUPS, targetGroupOf, type LibraryRelease, type LibrarySource, type TargetGroup } from '../src/kmp-libraries.ts';
+import { fetchRetry } from './fetch-retry.mts';
 
 const REPOS = { central: 'https://repo1.maven.org/maven2', google: 'https://dl.google.com/android/maven2' } as const;
 const PRERELEASE = /[-.](alpha|beta|rc|dev|eap|m\d|snapshot|pre|preview)/i;
@@ -32,12 +33,12 @@ function compare(a: string, b: string): number {
 async function release(s: LibrarySource): Promise<LibraryRelease> {
   const [group, artifact] = s.coordinates.split(':') as [string, string];
   const base = `${REPOS[s.repository]}/${group.replace(/\./g, '/')}/${artifact}`;
-  const meta = await fetch(`${base}/maven-metadata.xml`);
+  const meta = await fetchRetry(`${base}/maven-metadata.xml`, {}, 'androidboss-kmp-libraries');
   if (!meta.ok) throw new Error(`${s.coordinates}: maven-metadata.xml ${meta.status}`);
   const versions = [...(await meta.text()).matchAll(/<version>([^<]+)<\/version>/g)].map((m) => m[1]!).sort(compare);
   const stable = versions.filter((v) => !PRERELEASE.test(v));
   const version = (stable.length ? stable : versions).at(-1)!;
-  const res = await fetch(`${base}/${version}/${artifact}-${version}.module`);
+  const res = await fetchRetry(`${base}/${version}/${artifact}-${version}.module`, {}, 'androidboss-kmp-libraries');
   if (!res.ok) throw new Error(`${s.coordinates}:${version}: no Gradle module file (${res.status})`);
   const module = (await res.json()) as { variants: { attributes?: Record<string, string> }[] };
   const groups = new Set<TargetGroup>();
