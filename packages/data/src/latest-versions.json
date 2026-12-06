@@ -2323,7 +2323,7 @@
   "io.insert-koin:koin-core": "4.2.2",
   "io.kotest:kotest-assertions-core": "6.2.7",
   "io.ktor:ktor-client-content-negotiation": "3.6.2",
-  "io.ktor:ktor-client-core": "3.6.2",
+  "io.ktor:ktor-client-core": "3.6.1",
   "io.ktor:ktor-client-okhttp": "3.6.2",
   "io.ktor:ktor-serialization-kotlinx-json": "3.6.2",
   "io.mockative:mockative": "3.3.2",
