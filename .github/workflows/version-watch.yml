@@ -60,14 +60,14 @@ jobs:
           git switch -C "$BRANCH"
           git commit -am "Refresh newest versions and KMP libraries ($(date -u +%F))"
           git push --force origin "$BRANCH"
-          # A pull_request run started by this bot waits for approval, so start CI on
-          # the branch directly; its checks show on the pull request's head commit.
+          # A pull_request run opened by this bot waits for approval, so start CI on the
+          # branch directly. It reports its result to the pull request as a commit status.
           gh workflow run ci.yml --ref "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
             # Needs "Allow GitHub Actions to create and approve pull requests" in the
             # repository's Actions settings; without it the issue links the branch instead.
             gh pr create --head "$BRANCH" --title 'Refresh newest versions and KMP libraries' \
-              --body "Weekly refresh from Maven Central, Google Maven and the Gradle Plugin Portal. Unit tests and type checks passed in the [version watch run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID), and CI runs on the branch (started by the version watch, so it needs no approval). Before merging, run \`npm run test:gradle -w @androidboss/data\` locally to resolve the new versions with Gradle." \
+              --body "Weekly refresh from Maven Central, Google Maven and the Gradle Plugin Portal. Unit tests and type checks passed in the [version watch run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID), and CI runs on the branch: see the CI / test status below. Before merging, run \`npm run test:gradle -w @androidboss/data\` locally to resolve the new versions with Gradle." \
               || echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
           fi
 

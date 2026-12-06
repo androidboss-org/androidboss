@@ -4,8 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
-  # The version watch starts CI here for its data pull request: pull_request runs
-  # from github-actions[bot] wait for approval, dispatched runs don't.
+  # The version watch starts CI here for its data pull request, because a
+  # pull_request run opened by github-actions[bot] waits for a maintainer's approval.
   workflow_dispatch:
 
 concurrency:
@@ -26,3 +26,21 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run check
+
+  # A dispatched run's check isn't listed on the pull request, so report its result
+  # as a commit status, which is.
+  report:
+    needs: test
+    if: always() && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.test.result }}
+        run: |
+          case "$RESULT" in success) state=success ;; failure) state=failure ;; *) state=error ;; esac
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$state" -f context='CI / test' \
+            -f description="npm test and npm run check: $RESULT" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
