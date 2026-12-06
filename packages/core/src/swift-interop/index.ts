@@ -1,7 +1,7 @@
 /**
  * How Kotlin declarations read from Swift through a Kotlin/Native framework
  * (Objective-C export, the default). Every rule here was read off a real
- * framework header built with Kotlin 2.4.21, and the Swift this module writes
+ * framework header built with Kotlin 2.5.0, and the Swift this module writes
  * is type-checked with swiftc against that framework (swift-interop.kmp.test.ts).
  */
 import { parseKotlin, parseType, type ClassDecl, type FunDecl, type KType, type Param, type PropDecl, type TypeParam } from './parse.ts';
@@ -9,7 +9,7 @@ import { parseKotlin, parseType, type ClassDecl, type FunDecl, type KType, type 
 export { parseKotlin } from './parse.ts';
 export type { ClassDecl, Decl, FunDecl, KType, PropDecl } from './parse.ts';
 
-export const SWIFT_INTEROP_CHECKED_WITH = { kotlin: '2.4.21', swift: '6.4.2', xcode: '27' } as const;
+export const SWIFT_INTEROP_CHECKED_WITH = { kotlin: '2.5.0', swift: '6.4.2', xcode: '27' } as const;
 
 export type NoteKind =
   | 'int32' | 'boxed' | 'default-args' | 'suspend' | 'throws' | 'flow' | 'enum-switch' | 'sealed-switch' | 'erased-generic'

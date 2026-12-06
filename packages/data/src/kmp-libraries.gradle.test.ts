@@ -17,7 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { findGradle } from '../../core/src/testing/gradle.ts';
 import { bundleSnippets, kmpLibraries } from './kmp-libraries.ts';
 
-const KOTLIN = '2.4.21';
+const KOTLIN = '2.5.0';
 const AGP = '9.5.3';
 const gradle = process.env.CHECK_GRADLE && process.platform === 'darwin' && process.env.ANDROID_HOME ? findGradle() : null;
 
